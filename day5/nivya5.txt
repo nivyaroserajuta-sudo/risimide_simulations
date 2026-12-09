@@ -1,4 +1,5 @@
 #include "halo.h"
+ 
 
 #define GPIO0_DIR 0x40000000
 #define GPIO0_IN  0x40000004
@@ -12,16 +13,26 @@ void fw_main(void)
     WRITE_REGISTER(GPIO0_DIR, 0xE7);
     WRITE_REGISTER(GPIO1_DIR, 0x1C);
 
-    delay_us(20);
-
+    delay_us(10);
+    
     while(1)
+{
+    WRITE_REGISTER(GPIO0_OUT, 0x67);
+    WRITE_REGISTER(GPIO0_OUT, 0x63);
+    
+    delay_us(10);
+
+    if (READ_REGISTER(GPIO0_IN)== 0x73)
     {
-        WRITE_REGISTER(GPIO0_OUT, 0x67);
-        WRITE_REGISTER(GPIO0_OUT, 0x63);
-
-        WRITE_REGISTER(GPIO1_OUT, 0x1C);
-        WRITE_REGISTER(GPIO1_OUT, 0xC);
-
-        delay_us(20);
+        break;
     }
+    
+}
+    while(1)
+{
+    WRITE_REGISTER(GPIO1_OUT, 0x1C);
+    WRITE_REGISTER(GPIO1_OUT, 0xC);
+    delay_us(5);
+}
+
 }
